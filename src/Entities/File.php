@@ -816,7 +816,7 @@ class File extends Model
             $result = self::uploadFile(new UploadedFile($filePath, array_get($data, 'name')), $attributes, $disk, $owner, $user);
         }
 
-        Storage::disk('medialibrary_temp')->deleteDir($filePathDir);
+        Storage::disk('medialibrary_temp')->deleteDirectory($filePathDir);
 
         return $result;
     }
